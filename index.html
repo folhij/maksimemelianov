@@ -5,37 +5,35 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Опрос — Интернет-зависимость</title>
   <style>
-    /* ------------------ ОФОРМЛЕНИЕ СТРАНИЦЫ ------------------ */
-    /* Тут просто задаются цвета, шрифты и скругления */
+    /* ------------------ ОСНОВНЫЕ НАСТРОЙКИ ------------------ */
     :root{
       --bg:#f0f4ff;     /* фон всей страницы */
-      --card:#ffffff;   /* фон карточек с вопросами */
-      --accent:#3b82f6; /* синий цвет для кнопок */
+      --card:#ffffff;   /* фон карточек */
+      --accent:#3b82f6; /* синий для кнопок */
       --muted:#475569;  /* серый текст */
       --round:16px;     /* скругление углов */
       font-family: Arial, sans-serif;
     }
 
-    /* Настройки для всего тела страницы */
     body{
       margin:0;
-      min-height:100vh;           /* растягиваем страницу на весь экран */
-      display:flex;               /* включаем гибкую сетку */
-      align-items:center;         /* выравниваем по центру вертикально */
-      justify-content:center;     /* выравниваем по центру горизонтально */
-      background:var(--bg);       /* цвет фона */
-      padding:20px;               /* отступы от краёв */
-      color:#0f172a;              /* цвет текста */
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:var(--bg);
+      padding:20px;
+      color:#0f172a;
     }
 
-    /* Главный белый блок посередине */
+    /* Главный белый блок */
     .container{
       width:100%;
-      max-width:900px;            /* чтобы не растягивался слишком широко */
+      max-width:900px;
       background:var(--card);
-      border-radius:var(--round); /* скруглённые углы */
-      box-shadow:0 10px 30px rgba(0,0,0,0.1); /* тень */
-      padding:30px;               /* внутренние отступы */
+      border-radius:var(--round);
+      box-shadow:0 10px 30px rgba(0,0,0,0.1);
+      padding:30px;
     }
 
     h1{ margin:0 0 10px 0; font-size:22px; }
@@ -44,7 +42,7 @@
     /* Сетка вопросов */
     .questions { display:grid; gap:18px; margin-bottom:20px; }
 
-    /* Карточка одного вопроса */
+    /* Карточка вопроса */
     .qcard{
       border-radius:var(--round);
       padding:20px;
@@ -54,20 +52,20 @@
       transition: all 0.2s ease;
     }
     .qcard:hover{
-      transform:translateY(-2px); /* лёгкое поднятие при наведении */
+      transform:translateY(-2px);
       box-shadow:0 6px 14px rgba(0,0,0,0.08);
     }
 
     .qtext{ font-weight:bold; margin-bottom:14px; }
 
-    /* Варианты ответа (как кнопки) */
+    /* Варианты ответов */
     .options{ display:flex; gap:16px; flex-wrap:wrap; }
     label.option{
       flex:1;
       display:flex;
       align-items:center;
       justify-content:center;
-      cursor:pointer;             /* курсор — «рука» */
+      cursor:pointer;
       padding:14px 16px;
       border-radius:12px;
       border:2px solid #e2e8f0;
@@ -75,15 +73,13 @@
       transition:all 0.2s ease;
       font-size:16px;
       font-weight:500;
-      user-select:none;           /* нельзя выделять текст */
+      user-select:none;
     }
     label.option:hover{
       border-color:var(--accent);
       background:#eff6ff;
     }
-    /* Скрываю стандартные кружочки радиокнопок */
     input[type="radio"]{ display:none; }
-    /* Когда вариант выбран — он закрашивается синим */
     input[type="radio"]:checked + span{
       color:#fff;
       background:var(--accent);
@@ -92,7 +88,7 @@
       border-radius:8px;
     }
 
-    /* Кнопки управления (Отправить / Сбросить) */
+    /* Кнопки */
     .controls{ display:flex; gap:12px; align-items:center; margin-top:8px; }
     button{
       background:var(--accent);
@@ -112,7 +108,7 @@
       border:2px solid var(--accent);
     }
 
-    /* Блок с результатом */
+    /* Результат */
     .result{
       margin-top:20px;
       padding:18px;
@@ -123,7 +119,7 @@
     .score{ font-size:20px; font-weight:700; margin-bottom:10px; }
     .advice{ color:var(--muted); font-size:16px; }
 
-    /* Подпись внизу */
+    /* Подпись */
     .footer{
       margin-top:24px;
       text-align:center;
@@ -131,26 +127,54 @@
       font-size:14px;
     }
 
-    /* На телефоне ответы будут в столбик */
+    /* ------------------ АДАПТИВ ДЛЯ ТЕЛЕФОНОВ ------------------ */
     @media (max-width:640px){
-      .options{ flex-direction:column; }
-      label.option{ width:100%; }
+      body{
+        padding:10px;
+      }
+      .container{
+        padding:20px;
+      }
+      h1{ font-size:18px; }
+      p.lead{ font-size:14px; }
+      .qcard{ padding:16px; }
+      .qtext{ font-size:15px; }
+
+      .options{
+        flex-direction:column; /* ответы в столбик */
+        gap:10px;
+      }
+      label.option{
+        width:100%;          /* кнопка во всю ширину */
+        padding:14px;
+        font-size:15px;
+      }
+
+      .controls{
+        flex-direction:column; /* кнопки одна под другой */
+        align-items:stretch;
+      }
+      .controls button{
+        width:100%;
+      }
+      #progressText{
+        margin:8px 0 0 0;
+        text-align:center;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container" role="main">
-    <!-- Заголовок и описание -->
     <h1>Опрос: возможно ли у вас интернет-зависимость?</h1>
     <p class="lead">Ответьте честно на 10 вопросов. Нажмите «Отправить», чтобы увидеть результат.</p>
 
-    <!-- Форма с вопросами -->
+    <!-- Форма -->
     <form id="quizForm" autocomplete="off">
       <div class="questions" id="questionsContainer">
-        <!-- сюда вопросы добавит JavaScript -->
+        <!-- вопросы добавит JavaScript -->
       </div>
 
-      <!-- Кнопки и прогресс -->
       <div class="controls">
         <button type="submit" id="submitBtn">Отправить</button>
         <button type="button" class="secondary" id="resetBtn">Сбросить</button>
@@ -158,7 +182,7 @@
       </div>
     </form>
 
-    <!-- Блок с результатом -->
+    <!-- Результат -->
     <div id="resultArea" class="result" aria-live="polite" style="display:none;">
       <div class="score" id="scoreText"></div>
       <div class="advice" id="adviceText"></div>
@@ -174,12 +198,7 @@
   </div>
 
   <script>
-    /* ------------------ ЧАСТЬ С ЛОГИКОЙ (JS) ------------------ */
-
-    // Тут просто список вопросов, каждый вопрос хранится в фигурных скобках {}
-    // question — сам текст
-    // options — варианты ответа
-    // correct — правильный вариант (1 = "Да")
+    // список вопросов
     const questions = [
       { question: "Часто ли проверяешь соцсети без уведомлений?", options: ["Да","Нет"], correct: 1 },
       { question: "Тратишь ли больше времени в Интернете, чем планировал?", options: ["Да","Нет"], correct: 1 },
@@ -193,7 +212,6 @@
       { question: "Беспокоит ли уменьшение времени онлайн?", options: ["Да","Нет"], correct: 1 }
     ];
 
-    // Здесь я "нахожу" куски страницы по их id
     const container = document.getElementById('questionsContainer');
     const form = document.getElementById('quizForm');
     const progressText = document.getElementById('progressText');
@@ -203,63 +221,51 @@
     const resetBtn = document.getElementById('resetBtn');
     const restartBtn = document.getElementById('restartBtn');
 
-    // Функция, которая выводит все вопросы на экран
+    // выводим вопросы
     function renderQuestions(){
-      container.innerHTML = ''; // очищаю блок перед добавлением
+      container.innerHTML = '';
       questions.forEach((q, i) => {
-        // создаю коробочку (карточку) для вопроса
         const qCard = document.createElement('div');
         qCard.className = 'qcard';
 
-        // сам текст вопроса
         const qText = document.createElement('div');
         qText.className = 'qtext';
         qText.textContent = (i+1) + '. ' + q.question;
 
-        // блок для ответов
         const optionsWrap = document.createElement('div');
         optionsWrap.className = 'options';
 
-        // прохожусь по вариантам "Да"/"Нет"
         q.options.forEach((opt, idx) => {
           const label = document.createElement('label');
           label.className = 'option';
 
-          // создаю скрытую кнопочку (radio)
           const input = document.createElement('input');
-          input.type = 'radio';       // тип = выбор одного варианта
-          input.name = 'q' + i;       // имя = номер вопроса
-          input.value = idx + 1;      // 1 = первый вариант, 2 = второй
-          input.required = true;      // нельзя пропустить вопрос
+          input.type = 'radio';
+          input.name = 'q' + i;
+          input.value = idx + 1;
+          input.required = true;
 
-          // текст рядом с кнопкой
           const span = document.createElement('span');
           span.textContent = opt;
 
-          // если нажать — пересчитается прогресс
           input.addEventListener('change', updateProgress);
 
-          // вставляю всё внутрь
           label.appendChild(input);
           label.appendChild(span);
           optionsWrap.appendChild(label);
         });
 
-        // добавляю текст вопроса и варианты внутрь карточки
         qCard.appendChild(qText);
         qCard.appendChild(optionsWrap);
-
-        // вставляю карточку в общий список
         container.appendChild(qCard);
       });
-
-      updateProgress(); // после добавления сразу обновляю прогресс
+      updateProgress();
     }
 
-    // Считаю сколько ответов выбрано
+    // считаем прогресс
     function updateProgress(){
-      const total = questions.length; // всего вопросов
-      let chosen = 0; // сколько выбрано
+      const total = questions.length;
+      let chosen = 0;
       for(let i=0;i<questions.length;i++){
         const val = form['q'+i].value;
         if(val) chosen++;
@@ -267,21 +273,15 @@
       progressText.textContent = chosen + ' / ' + total + ' выбранных';
     }
 
-    // Когда нажали "Отправить"
+    // отправка формы
     form.addEventListener('submit', function(e){
-      e.preventDefault(); // убираю стандартное поведение формы
+      e.preventDefault();
       let score = 0;
-
-      // проверяю ответы
       for(let i=0;i<questions.length;i++){
         const val = Number(form['q'+i].value || 0);
         if(val === questions[i].correct) score++;
       }
-
-      // показываю результат
       scoreText.textContent = 'Ваш результат: ' + score + ' из ' + questions.length;
-
-      // тут выбираю сообщение по количеству баллов
       let message = '';
       if(score >= 6){
         message = 'У вас может быть интернет-зависимость, стоит обратить внимание.';
@@ -291,29 +291,28 @@
         message = 'Скорее всего, проблем нет. Но всё же следите за временем онлайн.';
       }
       adviceText.textContent = message;
-
-      // делаю блок результата видимым
       resultArea.style.display = 'block';
       resultArea.scrollIntoView({behavior:'smooth', block:'center'});
     });
 
-    // Кнопка "Сбросить"
+    // сброс
     resetBtn.addEventListener('click', function(){
-      form.reset();                  // очищаю ответы
-      resultArea.style.display = 'none'; // прячу результат
+      form.reset();
+      resultArea.style.display = 'none';
       updateProgress();
     });
 
-    // Кнопка "Пройти снова"
+    // пройти снова
     restartBtn.addEventListener('click', function(){
       form.reset();
       resultArea.style.display = 'none';
       updateProgress();
-      window.scrollTo({top:0, behavior:'smooth'}); // возвращаюсь наверх страницы
+      window.scrollTo({top:0, behavior:'smooth'});
     });
 
-    // запускаю функцию при загрузке
+    // запускаем всё
     renderQuestions();
   </script>
 </body>
 </html>
+
